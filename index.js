@@ -7,7 +7,7 @@ const https = require('https');
 const args = process.argv.slice(2);
 if (args.length === 0) {
   console.error("Usage: npx github:albertstayhome/ai-test-gen <source-file>");
-  console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+  console.log("\n?? Support the creator: https://polar.sh/albert-dev");
   process.exit(1);
 }
 
@@ -16,14 +16,14 @@ const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {
   console.error("Error: GEMINI_API_KEY environment variable is not set.");
-  console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+  console.log("\n?? Support the creator: https://polar.sh/albert-dev");
   process.exit(1);
 }
 
 const resolvePath = path.resolve(sourceFile);
 if (!fs.existsSync(resolvePath)) {
   console.error(`Error: File not found - ${sourceFile}`);
-  console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+  console.log("\n?? Support the creator: https://polar.sh/albert-dev");
   process.exit(1);
 }
 
@@ -38,7 +38,7 @@ const data = JSON.stringify({
 const options = {
   hostname: 'generativelanguage.googleapis.com',
   port: 443,
-  path: `/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+  path: `/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ const req = https.request(options, (res) => {
   res.on('end', () => {
     if (res.statusCode !== 200) {
       console.error("Error calling Gemini API:", responseBody);
-      console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+      console.log("\n?? Support the creator: https://polar.sh/albert-dev");
       process.exit(1);
     }
 
@@ -72,17 +72,17 @@ const req = https.request(options, (res) => {
       
       fs.writeFileSync(testFilePath, testCode.trim());
       console.log(`Successfully generated test file: ${testFilePath}`);
-      console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+      console.log("\n?? Support the creator: https://polar.sh/albert-dev");
     } catch (err) {
       console.error("Error parsing response:", err.message);
-      console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+      console.log("\n?? Support the creator: https://polar.sh/albert-dev");
     }
   });
 });
 
 req.on('error', (e) => {
   console.error(`Problem with request: ${e.message}`);
-  console.log("\n💖 Support the creator: https://polar.sh/albert-dev");
+  console.log("\n?? Support the creator: https://polar.sh/albert-dev");
 });
 
 req.write(data);
