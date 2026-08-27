@@ -20,4 +20,4 @@ This will read `index.js`, call the Gemini API, and generate an `index.test.js` 
 
 ## Support
 
-💖 Support the creator: [https://polar.sh/albert-dev](https://polar.sh/albert-dev)
+?? Support the creator: [https://polar.sh/albertstayhome](https://polar.sh/albertstayhome)
